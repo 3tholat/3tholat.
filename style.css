@@ -1,0 +1,79 @@
+
+/* Shared styles across all pages */
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-image: url('https://huggingface.co/spaces/kewj330/3tholt-fit-learn-emporium/resolve/main/images/bakra.PNG');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+#cart {
+    transition: transform 0.3s ease;
+}
+
+/* Hide cart by default */
+#cart.hidden {
+    transform: translateY(100%);
+}
+
+/* Show cart */
+#cart:not(.hidden) {
+    transform: translateY(0);
+}
+
+/* RTL specific styles */
+[dir="rtl"] .rtl\:text-right {
+    text-align: right;
+}
+
+[dir="rtl"] .rtl\:mr-2 {
+    margin-right: 0.5rem;
+}
+/* Animation for cart count */
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+#cartCount {
+    animation: bounce 0.5s;
+}
+
+/* Payment methods styling */
+#paymentMethods {
+    transition: all 0.3s ease;
+}
+#paymentImages img {
+    max-height: 300px;
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+    padding: 0.5rem;
+    background: white;
+}
+
+.payment-method i {
+    transition: all 0.2s ease;
+}
+
+.payment-method:hover i {
+    transform: translateX(-2px);
+}
